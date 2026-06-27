@@ -1,0 +1,74 @@
+[2026-05-13 11:06:14] SMS Error: {"code":20003,"message":"Authentication Error - invalid username","more_info":"https://www.twilio.com/docs/errors/20003","status":401}
+[2026-05-13 14:34:57] Fast2SMS Error: {"status_code":999,"message":"You need to complete one transaction of 100 INR or more before using API route."}
+[2026-05-13 16:45:23] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 16:45:23] Fast2SMS Error (route=q, HTTP=400): {"return":false,"status_code":427,"message":"Number blocked in Fast2SMS DND list"}
+[2026-05-13 16:52:15] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 16:53:21] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 17:30:53] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 17:39:08] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 17:49:18] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 17:51:27] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:01:08] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:06:40] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:19:29] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:35:40] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:40:27] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 22:29:14] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 22:38:33] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 22:47:47] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 23:01:53] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 23:03:29] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 23:03:37] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 11:40:59] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 11:49:48] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 11:49:55] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:34:17] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:35:04] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:35:11] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:48:47] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:49:52] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:50:04] Fast2SMS Error (route=otp, HTTP=400): {"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 16:14:08] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:14:09] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:17:41] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:17:41] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:17:49] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:17:50] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:48:57] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:48:58] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:44] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:45] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:52] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:53] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:59] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:59] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:06] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:07] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:20] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:21] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:28] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:29] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:36] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:36] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:07:47] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:07:49] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:07:56] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:07:56] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:08:03] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:08:04] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:10:26] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:10:26] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:27] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:28] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:34] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:34] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:40] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:41] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:47] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:48] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:56] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:57] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:12:03] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:12:03] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-25 21:12:26] Fast2SMS Error (route=otp, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-25 21:12:26] Fast2SMS Error (route=q, HTTP=200): {"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}

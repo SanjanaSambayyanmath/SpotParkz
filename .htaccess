@@ -1,0 +1,9 @@
+# SpotParkz URL Rewriting & Redirection Rules
+RewriteEngine On
+RewriteBase /
+
+# Redirect find_parking.html to find_parking.php (301 Permanent Redirect)
+RewriteRule ^find_parking\.html$ find_parking.php [R=301,L]
+
+# Redirect location_details.html to location_details.php (301 Permanent Redirect)
+RewriteRule ^location_details\.html$ location_details.php [R=301,L]

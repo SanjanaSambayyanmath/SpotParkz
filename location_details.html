@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        window.location.replace("location_details.php" + (urlParams.toString() ? "?" + urlParams.toString() : ""));
+    </script>
+</head>
+<body>
+    Redirecting to location_details.php...
+</body>
+</html>

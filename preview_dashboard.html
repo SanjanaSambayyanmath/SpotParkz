@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Design Preview | SpotParkz</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <style>
+        :root {
+            --primary: #22c55e;
+            --primary-glow: rgba(34, 197, 94, 0.4);
+            --secondary: #3b82f6;
+            --secondary-glow: rgba(59, 130, 246, 0.4);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.3);
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --bg-card: rgba(15, 23, 42, 0.6);
+        }
+
+        body {
+            background: #020617;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+            color: white;
+            margin: 0;
+            position: relative;
+        }
+
+        /* --- Floating Mesh Gradients --- */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.25;
+            animation: orbMove 25s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, var(--primary) 0%, transparent 70%); top: -150px; right: -150px; }
+        .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, var(--secondary) 0%, transparent 70%); bottom: -100px; left: -100px; animation-delay: -7s; }
+        @keyframes orbMove { from { transform: translate(0, 0) scale(1); } to { transform: translate(-100px, 100px) scale(1.15); } }
+
+        .glass-card { 
+            background: var(--bg-card); 
+            backdrop-filter: blur(24px); 
+            border: 1px solid var(--border-glass); 
+            border-radius: 24px; 
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+        }
+
+        /* Sidebar */
+        .sidebar { 
+            width: 280px; 
+            background: rgba(15, 23, 42, 0.4); 
+            backdrop-filter: blur(30px); 
+            border-right: 1px solid var(--border-glass); 
+            padding: 40px 20px; 
+            z-index: 100;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+        }
+        .sidebar-logo { margin-bottom: 50px; padding: 0 10px; }
+        .nav-list { list-style: none; padding: 0; }
+        .nav-item { 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+            padding: 14px 18px; 
+            border-radius: 16px; 
+            color: var(--text-secondary); 
+            text-decoration: none; 
+            margin-bottom: 12px; 
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .nav-item:hover { background: rgba(255, 255, 255, 0.05); color: white; }
+        .nav-item.active { background: var(--primary-glow); color: var(--primary); border: 1px solid rgba(34, 197, 94, 0.2); }
+
+        .main { flex: 1; overflow-y: auto; padding: 40px 5%; transition: 0.5s; position: relative; }
+        
+        .brand-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+        .brand-icon { height: 40px; width: auto; filter: drop-shadow(0 0 8px var(--primary-glow)); }
+        .brand-text { font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; background: linear-gradient(135deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+        .stat-card { padding: 24px; display: flex; align-items: center; gap: 20px; }
+        .stat-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-5px); }
+        
+        .stat-icon-box { width: 60px; height: 60px; border-radius: 18px; background: rgba(255, 255, 255, 0.03); display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--primary); border: 1px solid var(--border-glass); transition: 0.4s; }
+        .stat-card:hover .stat-icon-box { background: var(--primary); color: white; transform: rotate(10deg); box-shadow: 0 0 20px var(--primary-glow); }
+        .stat-info h4 { margin: 0; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+        .stat-info .value { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
+        
+        .filter-chip { background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); padding: 10px 20px; border-radius: 100px; cursor: pointer; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; transition: 0.4s; font-weight: 600; font-size: 0.9rem; }
+        .filter-chip:hover { background: rgba(255,255,255,0.08); color: white; transform: translateY(-2px); }
+        .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 10px 20px var(--primary-glow); }
+
+        /* ==================== PREMIUM OVERHAUL STYLES ==================== */
+
+        /* 1. Parking Map Container & Adaptive Glow */
+        .parking-map {
+            background: rgba(15, 23, 42, 0.25);
+            border-radius: 40px; 
+            padding: 60px 40px;
+            border: 1px solid var(--border-glass);
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.6);
+            margin-bottom: 30px;
+            overflow-x: auto;
+            display: flex; 
+            flex-direction: column;
+            position: relative;
+            backdrop-filter: blur(12px);
+            transition: background 1s ease, box-shadow 1s ease;
+        }
+
+        /* Ambient Adaptive Gradients based on current filter */
+        .parking-map::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 40px;
+            pointer-events: none;
+            opacity: 0.08;
+            transition: background 1s ease;
+            z-index: 0;
+        }
+        .parking-map.glow-Car::after {
+            background: radial-gradient(circle at center, #22c55e 0%, transparent 70%);
+            opacity: 0.12;
+        }
+        .parking-map.glow-Bike::after {
+            background: radial-gradient(circle at center, #3b82f6 0%, transparent 70%);
+            opacity: 0.12;
+        }
+        .parking-map.glow-Truck::after {
+            background: radial-gradient(circle at center, #f59e0b 0%, transparent 70%);
+            opacity: 0.12;
+        }
+        .parking-map.glow-EV::after {
+            background: radial-gradient(circle at center, #a855f7 0%, transparent 70%);
+            opacity: 0.12;
+        }
+
+        .parking-row {
+            display: flex; 
+            justify-content: center; 
+            gap: 24px; 
+            flex-wrap: nowrap;
+            padding: 15px 0; 
+            width: max-content; 
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 2. Upgraded 3D Asphalt Scrolling Road Lane */
+        .road-lane {
+            min-width: 100%; 
+            height: 120px; 
+            background: linear-gradient(180deg, #090d16 0%, #151e2e 40%, #151e2e 60%, #090d16 100%);
+            border-top: 2px dashed rgba(255, 255, 255, 0.05);
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.05);
+            margin: 40px 0; 
+            display: flex; 
+            align-items: center;
+            justify-content: center; 
+            position: relative; 
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: inset 0 25px 35px rgba(0,0,0,0.8), inset 0 -25px 35px rgba(0,0,0,0.8);
+            z-index: 2;
+        }
+
+        /* Horizontal Scrolling Dashed Lane Lines */
+        .road-lane::before {
+            content: ""; 
+            position: absolute; 
+            top: 50%; 
+            left: 0; 
+            right: 0;
+            height: 4px; 
+            background: repeating-linear-gradient(90deg, #22c55e 0, #22c55e 30px, transparent 30px, transparent 60px);
+            transform: translateY(-50%); 
+            opacity: 0.25;
+            animation: moveLane 2.5s linear infinite;
+            filter: drop-shadow(0 0 4px #22c55e);
+            transition: background 0.8s ease, filter 0.8s ease;
+        }
+
+        /* Match road line color with current tab dynamically */
+        .parking-map.glow-Car .road-lane::before { background: repeating-linear-gradient(90deg, #22c55e 0, #22c55e 30px, transparent 30px, transparent 60px); filter: drop-shadow(0 0 4px #22c55e); }
+        .parking-map.glow-Bike .road-lane::before { background: repeating-linear-gradient(90deg, #3b82f6 0, #3b82f6 30px, transparent 30px, transparent 60px); filter: drop-shadow(0 0 4px #3b82f6); }
+        .parking-map.glow-Truck .road-lane::before { background: repeating-linear-gradient(90deg, #f59e0b 0, #f59e0b 30px, transparent 30px, transparent 60px); filter: drop-shadow(0 0 4px #f59e0b); }
+        .parking-map.glow-EV .road-lane::before { background: repeating-linear-gradient(90deg, #a855f7 0, #a855f7 30px, transparent 30px, transparent 60px); filter: drop-shadow(0 0 4px #a855f7); }
+
+        @keyframes moveLane { 
+            from { background-position: 0 0; } 
+            to { background-position: 60px 0; } 
+        }
+
+        #road-lane-label {
+            font-weight: 900; 
+            font-size: 28px; 
+            letter-spacing: 12px;
+            color: rgba(255, 255, 255, 0.05);
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255,255,255,0.05);
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 5;
+        }
+
+        .parking-map.glow-Car #road-lane-label { color: rgba(34, 197, 94, 0.12); text-shadow: 0 0 15px rgba(34, 197, 94, 0.2); }
+        .parking-map.glow-Bike #road-lane-label { color: rgba(59, 130, 246, 0.12); text-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
+        .parking-map.glow-Truck #road-lane-label { color: rgba(245, 158, 11, 0.12); text-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+        .parking-map.glow-EV #road-lane-label { color: rgba(168, 85, 247, 0.12); text-shadow: 0 0 15px rgba(168, 85, 247, 0.2); }
+
+        /* 3. Upgraded Glassmorphic Slot Cards */
+        .slot {
+            min-width: 140px; 
+            height: 195px;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: space-between;
+            padding: 22px 14px; 
+            position: relative; 
+            cursor: pointer; 
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 24px; 
+            background: rgba(255, 255, 255, 0.015);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid var(--border-glass);
+            opacity: 0; 
+            transform: translateY(30px) scale(0.9);
+        }
+
+        /* Staggered entrance trigger */
+        .slot.show { 
+            opacity: 1; 
+            transform: translateY(0) scale(1); 
+        }
+
+        /* Standard Hover Effects */
+        .slot:hover { 
+            transform: translateY(-14px) scale(1.04); 
+            border-color: var(--primary); 
+            background: rgba(34, 197, 94, 0.05); 
+            box-shadow: 0 25px 40px -15px var(--primary-glow); 
+        }
+
+        /* 4. Occupied State Styling */
+        .slot.occupied { 
+            border-color: rgba(239, 68, 68, 0.2); 
+            background: rgba(239, 68, 68, 0.02); 
+            cursor: default; 
+        }
+        .slot.occupied:hover {
+            transform: none;
+            border-color: rgba(239, 68, 68, 0.25); 
+            box-shadow: none;
+            background: rgba(239, 68, 68, 0.02); 
+        }
+
+        /* 5. Cyberpunk Active Mesh Slot (My Slot) */
+        .slot.my-slot { 
+            border-color: var(--secondary); 
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+            box-shadow: 0 0 35px rgba(59, 130, 246, 0.3), inset 0 0 20px rgba(59, 130, 246, 0.1); 
+            animation: activeShimmer 4s ease infinite alternate;
+        }
+
+        @keyframes activeShimmer {
+            0% {
+                background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+                border-color: rgba(59, 130, 246, 0.5);
+                box-shadow: 0 0 35px rgba(59, 130, 246, 0.3);
+            }
+            100% {
+                background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
+                border-color: rgba(168, 85, 247, 0.5);
+                box-shadow: 0 0 35px rgba(168, 85, 247, 0.3);
+            }
+        }
+
+        .slot.my-slot:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 45px rgba(59, 130, 246, 0.4);
+        }
+
+        .slot-id { 
+            position: absolute; 
+            top: 14px; 
+            left: 16px; 
+            font-size: 0.65rem; 
+            font-weight: 700; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+        
+        .slot-label { 
+            font-size: 0.95rem; 
+            font-weight: 800; 
+            color: white; 
+            margin-top: auto; 
+            letter-spacing: 1.5px; 
+        }
+
+        .occupant-name { 
+            font-size: 0.7rem; 
+            color: var(--danger); 
+            font-weight: 700; 
+            margin-top: 5px; 
+            text-align: center; 
+            max-width: 90%; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            white-space: nowrap; 
+            background: var(--danger-glow); 
+            padding: 4px 10px; 
+            border-radius: 8px; 
+            border: 1px solid rgba(239, 68, 68, 0.2); 
+        }
+
+        /* 6. Realistic Shaded Vehicle outline SVGs */
+        .car-icon { 
+            width: 50px; 
+            height: 90px; 
+            transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1); 
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.8));
+        }
+        .slot:hover .car-icon { 
+            transform: translateY(-4px) scale(1.03); 
+            filter: drop-shadow(0 20px 20px rgba(0,0,0,0.9)); 
+        }
+
+        /* 7. Floating Dust Light Particles background */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: drift 15s infinite linear;
+            transition: background 0.8s ease;
+        }
+
+        .parking-map.glow-Car .particle { background: rgba(34, 197, 94, 0.15); }
+        .parking-map.glow-Bike .particle { background: rgba(59, 130, 246, 0.15); }
+        .parking-map.glow-Truck .particle { background: rgba(245, 158, 11, 0.15); }
+        .parking-map.glow-EV .particle { background: rgba(168, 85, 247, 0.15); }
+
+        @keyframes drift {
+            0% {
+                transform: translateY(100%) translateX(0) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20%) translateX(50px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="brand-logo">
+                <img src="assets/logo.png" alt="Logo" class="brand-icon">
+                <span class="brand-text">SpotParkz</span>
+            </div>
+        </div>
+        <ul class="nav-list">
+            <li><a href="#" class="nav-item active"><span class="material-symbols-outlined">dashboard</span> <span class="nav-text">Dashboard</span></a></li>
+            <li><a href="#" class="nav-item"><span class="material-symbols-outlined">history</span> <span class="nav-text">Booking History</span></a></li>
+            <li><a href="#" class="nav-item"><span class="material-symbols-outlined">person</span> <span class="nav-text">My Profile</span></a></li>
+        </ul>
+    </aside>
+
+    <main class="main">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px;">
+            <div>
+                <h1 style="margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.5px;">Live <span style="color: var(--primary);">Monitoring Preview</span></h1>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; display: flex; align-items: center; gap: 6px;">
+                    <span class="material-symbols-outlined" style="font-size: 18px; color: var(--primary);">location_on</span>
+                    Tilakwadi Area, Belgaum
+                </p>
+            </div>
+            <div class="glass-card" style="padding: 10px 24px; display: flex; align-items: center; gap: 12px; border-radius: 100px;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary-glow); display: flex; align-items: center; justify-content: center;">
+                    <span class="material-symbols-outlined" style="font-size: 20px; color: var(--primary);">person</span>
+                </div>
+                <span style="font-weight: 600; font-size: 0.95rem;">Test User</span>
+            </div>
+        </header>
+
+        <div class="stats-bar">
+            <div class="glass-card stat-card"><div class="stat-icon-box"><span class="material-symbols-outlined">grid_view</span></div><div class="stat-info"><h4>Total Slots</h4><div class="value">12</div></div></div>
+            <div class="glass-card stat-card"><div class="stat-icon-box"><span class="material-symbols-outlined">check_circle</span></div><div class="stat-info"><h4>Available</h4><div class="value" id="count-avail">8</div></div></div>
+            <div class="glass-card stat-card"><div class="stat-icon-box"><span class="material-symbols-outlined">block</span></div><div class="stat-info"><h4>Occupied</h4><div class="value" id="count-occup">4</div></div></div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div style="margin-bottom: 32px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="filter-chip active" id="btn-Car" onclick="setFilter('Car')"><span class="material-symbols-outlined">directions_car</span> Car</button>
+            <button class="filter-chip" id="btn-Bike" onclick="setFilter('Bike')"><span class="material-symbols-outlined">two_wheeler</span> Bike</button>
+            <button class="filter-chip" id="btn-Truck" onclick="setFilter('Truck')"><span class="material-symbols-outlined">local_shipping</span> Heavy Vehicle</button>
+            <button class="filter-chip" id="btn-EV" onclick="setFilter('EV')"><span class="material-symbols-outlined">ev_station</span> EV Charging</button>
+        </div>
+
+        <!-- The upgraded parking layout container -->
+        <div class="parking-map glow-Car" id="map-container">
+            <div style="width: max-content; min-width: 100%;">
+                <div id="row-top" class="parking-row"></div>
+                <div class="road-lane">
+                    <span id="road-lane-label">CAR PARKING ZONE</span>
+                </div>
+                <div id="row-bottom" class="parking-row"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SweetAlert simulation popup using standard HTML structure for preview purposes -->
+    <div id="alert-sim" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+        <div class="glass-card" style="padding: 40px; max-width: 400px; text-align: center; border-radius: 32px;">
+            <span class="material-symbols-outlined" style="font-size: 64px; color: var(--primary); margin-bottom: 16px;">stars</span>
+            <h2 id="alert-title" style="margin-top: 0;">Slot Selected</h2>
+            <p id="alert-text" style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 30px;"></p>
+            <button class="filter-chip active" style="margin: 0 auto; padding: 12px 30px;" onclick="closeAlert()">Done</button>
+        </div>
+    </div>
+
+    <script>
+        // Mock slots data
+        const mockSlots = {
+            Car: [
+                { num: 'C1', status: 'occupied', driver: 'Rahul S.', isMine: false },
+                { num: 'C2', status: 'available' },
+                { num: 'C3', status: 'available' },
+                { num: 'C4', status: 'occupied', driver: 'Amit K.', isMine: false },
+                { num: 'C5', status: 'available' },
+                { num: 'C6', status: 'available' },
+                { num: 'C7', status: 'occupied', driver: 'You', isMine: true },
+                { num: 'C8', status: 'available' },
+                { num: 'C9', status: 'available' },
+                { num: 'C10', status: 'occupied', driver: 'Priya M.', isMine: false },
+                { num: 'C11', status: 'available' },
+                { num: 'C12', status: 'available' }
+            ],
+            Bike: [
+                { num: 'B1', status: 'available' },
+                { num: 'B2', status: 'occupied', driver: 'Vinay R.', isMine: false },
+                { num: 'B3', status: 'available' },
+                { num: 'B4', status: 'available' },
+                { num: 'B5', status: 'occupied', driver: 'Kiran G.', isMine: false },
+                { num: 'B6', status: 'available' },
+                { num: 'B7', status: 'available' },
+                { num: 'B8', status: 'available' },
+                { num: 'B9', status: 'occupied', driver: 'Sagar B.', isMine: false },
+                { num: 'B10', status: 'available' },
+                { num: 'B11', status: 'available' },
+                { num: 'B12', status: 'available' }
+            ],
+            Truck: [
+                { num: 'T1', status: 'available' },
+                { num: 'T2', status: 'available' },
+                { num: 'T3', status: 'occupied', driver: 'Belgaum Logistics', isMine: false },
+                { num: 'T4', status: 'available' },
+                { num: 'T5', status: 'available' },
+                { num: 'T6', status: 'available' },
+                { num: 'T7', status: 'available' },
+                { num: 'T8', status: 'occupied', driver: 'Express Cargo', isMine: false },
+                { num: 'T9', status: 'available' },
+                { num: 'T10', status: 'available' },
+                { num: 'T11', status: 'available' },
+                { num: 'T12', status: 'available' }
+            ],
+            EV: [
+                { num: 'E1', status: 'available' },
+                { num: 'E2', status: 'available' },
+                { num: 'E3', status: 'available' },
+                { num: 'E4', status: 'occupied', driver: 'Suhas K. (Tesla)', isMine: false },
+                { num: 'E5', status: 'available' },
+                { num: 'E6', status: 'available' },
+                { num: 'E7', status: 'available' },
+                { num: 'E8', status: 'available' },
+                { num: 'E9', status: 'available' },
+                { num: 'E10', status: 'occupied', driver: 'Neha P. (Nexon)', isMine: false },
+                { num: 'E11', status: 'available' },
+                { num: 'E12', status: 'available' }
+            ]
+        };
+
+        const getVehicleSVG = (type) => {
+            if (type === 'Bike') {
+                return `
+                <svg class="car-icon" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="44" y="10" width="12" height="35" rx="6" fill="#111"/>
+                    <rect x="44" y="155" width="12" height="35" rx="6" fill="#111"/>
+                    <rect x="40" y="30" width="20" height="140" rx="10" fill="#3b82f6"/>
+                    <rect x="20" y="55" width="60" height="8" rx="4" fill="#475569"/>
+                    <circle cx="50" cy="90" r="14" fill="#1e293b"/>
+                </svg>`;
+            } else if (type === 'Truck') {
+                return `
+                <svg class="car-icon" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="12" y="50" width="76" height="145" rx="4" fill="#94a3b8" />
+                    <rect x="15" y="10" width="70" height="42" rx="8" fill="#f59e0b"/>
+                    <rect x="18" y="22" width="64" height="12" rx="3" fill="#0f172a"/>
+                </svg>`;
+            } else if (type === 'EV') {
+                return `
+                <svg class="car-icon" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="15" y="10" width="70" height="180" rx="20" fill="#a855f7" />
+                    <path d="M 50 60 L 40 90 L 60 90 L 50 120" stroke="#4ade80" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <circle cx="50" cy="90" r="30" stroke="#4ade80" stroke-width="2" fill="none" opacity="0.3"/>
+                </svg>`;
+            } else {
+                return `
+                <svg class="car-icon" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="60" height="160" rx="15" fill="#22c55e" opacity="0.9"/>
+                    <rect x="25" y="40" width="50" height="40" rx="5" fill="#1e293b" opacity="0.8"/>
+                    <rect x="25" y="110" width="50" height="50" rx="5" fill="#1e293b" opacity="0.8"/>
+                    <circle cx="35" cy="30" r="4" fill="white" opacity="0.6"/>
+                    <circle cx="65" cy="30" r="4" fill="white" opacity="0.6"/>
+                </svg>`;
+            }
+        };
+
+        let activeFilter = 'Car';
+
+        // Set Filter Tab & Transition background colors
+        function setFilter(type) {
+            activeFilter = type;
+            
+            // Toggle active chip classes
+            document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${type}`).classList.add('active');
+            
+            // Transition city glow gradients
+            const map = document.getElementById('map-container');
+            map.className = `parking-map glow-${type}`;
+            
+            // Update HUD text
+            const label = type === 'Car' ? 'CAR' : (type === 'Bike' ? 'BIKE' : (type === 'Truck' ? 'HEAVY VEHICLE' : 'EV CHARGING'));
+            document.getElementById('road-lane-label').innerText = `${label} PARKING ZONE`;
+            
+            // Reload simulated slots
+            loadSlots();
+        }
+
+        // Render slots with staggered animation delays
+        function loadSlots() {
+            const rowTop = document.getElementById('row-top');
+            const rowBottom = document.getElementById('row-bottom');
+            
+            rowTop.innerHTML = '';
+            rowBottom.innerHTML = '';
+            
+            const list = mockSlots[activeFilter];
+            
+            // Update stats indicators
+            const total = list.length;
+            const occupied = list.filter(s => s.status === 'occupied').length;
+            const available = total - occupied;
+            
+            document.getElementById('count-avail').innerText = available;
+            document.getElementById('count-occup').innerText = occupied;
+            
+            const midpoint = Math.ceil(total / 2);
+            const topPart = list.slice(0, midpoint);
+            const bottomPart = list.slice(midpoint);
+            
+            const createSlot = (s, i) => {
+                const el = document.createElement('div');
+                const isOccupied = s.status === 'occupied';
+                const isMine = s.isMine;
+                
+                el.className = `slot ${isOccupied ? 'occupied' : 'available'} ${isMine ? 'my-slot' : ''}`;
+                
+                let iconContent = '';
+                if(isOccupied) {
+                    iconContent = getVehicleSVG(activeFilter);
+                } else {
+                    iconContent = `<div style="opacity: 0.08; transform: scale(0.85);"><img src="assets/logo.png" style="width: 48px;"></div>`;
+                }
+                
+                el.innerHTML = `
+                    <span class="slot-id">#${s.num}</span>
+                    ${iconContent}
+                    ${isOccupied ? `<div class="occupant-name">${s.driver}</div>` : ''}
+                    <span class="slot-label">${s.num}</span>
+                    ${isMine ? '<div style="position:absolute;top:14px;right:16px;color:#3b82f6;"><span class="material-symbols-outlined" style="font-size:18px; animation: pulse 2s infinite;">stars</span></div>' : ''}
+                `;
+                
+                el.onclick = () => {
+                    if (isMine) {
+                        triggerAlert('Your Active Booking', `You have occupied slot <b>${s.num}</b>. Click 'Release' on your dashboard bar to check out and pay.`);
+                    } else if (isOccupied) {
+                        triggerAlert('Occupied Slot', `Slot <b>${s.num}</b> is currently occupied by ${s.driver}. Please select an open available slot.`);
+                    } else {
+                        triggerAlert('Reserve Slot', `Slot <b>${s.num}</b> is available! Click confirm inside the booking modal to secure this spot.`);
+                    }
+                };
+                
+                // Staggered slide in animation
+                setTimeout(() => {
+                    el.classList.add('show');
+                }, i * 60);
+                
+                return el;
+            };
+            
+            topPart.forEach((s, i) => rowTop.appendChild(createSlot(s, i)));
+            bottomPart.forEach((s, i) => rowBottom.appendChild(createSlot(s, i + topPart.length)));
+        }
+
+        // Programmatically generate ambient light floating particles inside the map container
+        function createAmbientParticles() {
+            const map = document.getElementById('map-container');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                
+                // Random position & animations
+                const size = Math.random() * 6 + 4; // 4px to 10px
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 95}%`;
+                p.style.bottom = `-${Math.random() * 20}px`;
+                
+                p.style.animationDuration = `${Math.random() * 12 + 10}s`; // 10s to 22s
+                p.style.animationDelay = `-${Math.random() * 15}s`;
+                
+                map.appendChild(p);
+            }
+        }
+
+        // Alert Modals for simulated interactions
+        function triggerAlert(title, text) {
+            document.getElementById('alert-title').innerHTML = title;
+            document.getElementById('alert-text').innerHTML = text;
+            document.getElementById('alert-sim').style.display = 'flex';
+        }
+
+        function closeAlert() {
+            document.getElementById('alert-sim').style.display = 'none';
+        }
+
+        // Initializer
+        window.addEventListener('load', () => {
+            loadSlots();
+            createAmbientParticles();
+        });
+    </script>
+</body>
+</html>

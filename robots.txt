@@ -1,0 +1,23 @@
+# User-Agent rules for SpotParkz
+User-agent: *
+Allow: /index.html
+Allow: /find_parking.php
+Allow: /features.html
+Allow: /about.html
+Allow: /contact.html
+Allow: /login.html
+Allow: /register.html
+Allow: /assets/
+
+# Block crawlers from background processing & sensitive credential files
+Disallow: /config.php
+Disallow: /check_auth.php
+Disallow: /sms.php
+Disallow: /mailer.php
+Disallow: /populate_slots.php
+Disallow: /update_schema.php
+Disallow: /api_*.php
+Disallow: /libs/
+
+# Direct link to our live sitemap
+Sitemap: https://www.spotparkz.com/sitemap.xml

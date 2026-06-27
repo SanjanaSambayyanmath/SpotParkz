@@ -1,0 +1,98 @@
+[2026-05-13 16:45:23] ROUTE=otp | HTTP=400 | To=9876543210 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 16:45:23] ROUTE=q | HTTP=400 | To=9876543210 | Response={"return":false,"status_code":427,"message":"Number blocked in Fast2SMS DND list"}
+[2026-05-13 16:52:15] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 16:52:15] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SOxCUhfkZEnrPdg","message":["SMS sent successfully."]}
+[2026-05-13 16:53:21] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 16:53:22] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SaVGxuyknwBrwks","message":["SMS sent successfully."]}
+[2026-05-13 17:30:53] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 17:30:54] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SN9xQF8KsSfj619","message":["SMS sent successfully."]}
+[2026-05-13 17:39:08] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 17:39:09] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SYdVp6GjK2sNKZW","message":["SMS sent successfully."]}
+[2026-05-13 17:49:17] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 17:49:18] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SRJxsVOrUJL5px1","message":["SMS sent successfully."]}
+[2026-05-13 17:51:27] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 17:51:28] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SIe297krabc0zKe","message":["SMS sent successfully."]}
+[2026-05-13 18:01:08] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:01:09] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SXPffKhrCCXM996","message":["SMS sent successfully."]}
+[2026-05-13 18:06:40] ROUTE=otp | HTTP=400 | To=8197651605 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:06:41] ROUTE=q | HTTP=200 | To=8197651605 | Response={"return":true,"request_id":"S8C0w7uO6jMuGBR","message":["SMS sent successfully."]}
+[2026-05-13 18:19:29] ROUTE=otp | HTTP=400 | To=9620213525 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:19:30] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":true,"request_id":"SSoE8wdd4II9Rge","message":["SMS sent successfully."]}
+[2026-05-13 18:35:40] ROUTE=otp | HTTP=400 | To=8197651605 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:35:41] ROUTE=q | HTTP=200 | To=8197651605 | Response={"return":true,"request_id":"SgHdBkZUXDDw2rV","message":["SMS sent successfully."]}
+[2026-05-13 18:40:27] ROUTE=otp | HTTP=400 | To=7022123899 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 18:40:28] ROUTE=q | HTTP=200 | To=7022123899 | Response={"return":true,"request_id":"SfrrOxX8Un6Ik6u","message":["SMS sent successfully."]}
+[2026-05-13 22:29:14] ROUTE=otp | HTTP=400 | To=7022123899 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 22:29:15] ROUTE=q | HTTP=200 | To=7022123899 | Response={"return":true,"request_id":"Sp0OQLcm9OvZbxm","message":["SMS sent successfully."]}
+[2026-05-13 22:38:33] ROUTE=otp | HTTP=400 | To=7022123899 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 22:38:34] ROUTE=q | HTTP=200 | To=7022123899 | Response={"return":true,"request_id":"SXExilAM0WAiG5L","message":["SMS sent successfully."]}
+[2026-05-13 22:47:47] ROUTE=otp | HTTP=400 | To=9620213525 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 22:47:47] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":true,"request_id":"Snp1wp9EmYFS4US","message":["SMS sent successfully."]}
+[2026-05-13 23:01:53] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 23:01:55] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"S1mGR2tfYDnFUF5","message":["SMS sent successfully."]}
+[2026-05-13 23:03:29] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 23:03:30] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SpR79ORtN29Tx24","message":["SMS sent successfully."]}
+[2026-05-13 23:03:37] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-13 23:03:37] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SiNSd6U6D6GKtUq","message":["SMS sent successfully."]}
+[2026-05-14 11:40:59] ROUTE=otp | HTTP=400 | To=9620213525 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 11:41:01] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":true,"request_id":"SCTNTxLyl1MiFuj","message":["SMS sent successfully."]}
+[2026-05-14 11:49:48] ROUTE=otp | HTTP=400 | To=9620213525 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 11:49:49] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":true,"request_id":"SzgiamYT902R7iG","message":["SMS sent successfully."]}
+[2026-05-14 11:49:55] ROUTE=otp | HTTP=400 | To=9620213525 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 11:49:56] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":true,"request_id":"SfMdq74MjYlRJFE","message":["SMS sent successfully."]}
+[2026-05-14 15:34:17] ROUTE=otp | HTTP=400 | To=9019054506 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:34:18] ROUTE=q | HTTP=200 | To=9019054506 | Response={"return":true,"request_id":"SeUGisgl6klIKLY","message":["SMS sent successfully."]}
+[2026-05-14 15:35:04] ROUTE=otp | HTTP=400 | To=9019054506 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:35:05] ROUTE=q | HTTP=200 | To=9019054506 | Response={"return":true,"request_id":"Sz8Ps96ArM8YPPU","message":["SMS sent successfully."]}
+[2026-05-14 15:35:11] ROUTE=otp | HTTP=400 | To=9019054506 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:35:12] ROUTE=q | HTTP=200 | To=9019054506 | Response={"return":true,"request_id":"S7hB1xnVJlifUUW","message":["SMS sent successfully."]}
+[2026-05-14 15:48:47] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:48:48] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"S3RE76HkIcrTOqD","message":["SMS sent successfully."]}
+[2026-05-14 15:49:52] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:49:53] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SWHe6P4mB16ZTl5","message":["SMS sent successfully."]}
+[2026-05-14 15:50:04] ROUTE=otp | HTTP=400 | To=7975760070 | Response={"status_code":996,"message":"Before using OTP Message API, complete website verification. Visit OTP Message menu or use DLT SMS API."}
+[2026-05-14 15:50:05] ROUTE=q | HTTP=200 | To=7975760070 | Response={"return":true,"request_id":"SnxFrk1nqU6shym","message":["SMS sent successfully."]}
+[2026-05-14 16:14:08] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:14:09] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:17:41] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:17:41] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:17:49] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-14 16:17:50] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:48:57] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:48:58] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:44] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:45] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:52] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:53] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:59] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:49:59] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:06] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:07] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:20] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:21] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:28] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:29] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:36] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 20:50:36] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:07:47] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:07:49] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:07:56] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:07:56] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:08:03] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-15 21:08:04] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:10:26] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:10:26] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:27] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:28] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:34] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:34] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:40] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:41] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:47] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:48] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:56] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:11:57] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:12:03] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-19 15:12:03] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-25 21:12:26] ROUTE=otp | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}
+[2026-05-25 21:12:26] ROUTE=q | HTTP=200 | To=9620213525 | Response={"return":false,"status_code":416,"message":"You don't have sufficient wallet balance"}

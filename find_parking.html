@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=find_parking.php">
+    <title>Redirecting...</title>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        window.location.replace("find_parking.php" + (urlParams.toString() ? "?" + urlParams.toString() : ""));
+    </script>
+</head>
+<body>
+    Redirecting to <a href="find_parking.php">find_parking.php</a>...
+</body>
+</html>

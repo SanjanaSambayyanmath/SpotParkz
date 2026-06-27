@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Features | Real-time Parking Slots Belgaum | SpotParkz</title>
+    <meta name="description" content="Explore advanced smart parking capabilities of SpotParkz in Belgaum. Features include real-time slot tracking, cash-free UPI exit payments, EV spots, and multi-vehicle support.">
+    <meta name="keywords" content="smart parking features, automated parking Belgaum, Belagavi parking slot tracking, UPI parking payments, EV charging parking spots Belgaum, live parking space tracker near me">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="SpotParkz">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Platform Features | SpotParkz Belgaum">
+    <meta property="og:description" content="Explore advanced smart parking capabilities of SpotParkz in Belgaum including real-time slot tracking, UPI exit payments, and support for EVs, cars, bikes, and heavy vehicles.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.spotparkz.com/features.html">
+    <meta property="og:image" content="https://www.spotparkz.com/assets/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="index.css">
+    
+    <style>
+        body {
+            background: #020617;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .features-hero {
+            padding: 160px 24px 80px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            padding: 60px 48px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 32px;
+            padding: 48px 40px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            backdrop-filter: blur(20px);
+        }
+        
+        .feature-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), 0 0 20px var(--primary-glow);
+        }
+        
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            background: var(--primary);
+            color: white;
+            transform: rotate(10deg);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+        
+        .feature-card p {
+            color: #94a3b8;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .nav { position: fixed; top: 0; width: 100%; padding: 12px 48px; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-glass); z-index: 1000; }
+        
+        .brand-icon {
+            height: 48px !important;
+            width: auto !important;
+            max-width: 160px !important;
+            mix-blend-mode: screen !important;
+            object-fit: contain !important;
+            display: block !important;
+            filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.3)) !important;
+        }
+        .brand-logo {
+            display: flex !important;
+            align-items: center !important;
+            height: 48px !important;
+            gap: 14px !important;
+            text-decoration: none;
+        }
+        .brand-text {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 1.5rem !important;
+            font-weight: 800 !important;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+        
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a { color: #94a3b8; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .features-grid { padding: 40px 24px; }
+            .nav { padding: 12px 24px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <nav class="nav">
+        <a href="index.html" class="brand-logo">
+            <img src="assets/logo.png" alt="Logo" class="brand-icon">
+            <span class="brand-text">SpotParkz</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="features-hero">
+        <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 20px; background: linear-gradient(135deg, #fff 0%, #94a3b8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Advanced Smart Parking</h1>
+        <p style="font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto;">Discover the cutting-edge features that make SpotParkz the most reliable parking solution in Belgaum.</p>
+    </header>
+
+    <main class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-symbols-outlined" style="font-size: 32px;">my_location</span>
+            </div>
+            <h3>Real-Time Availability</h3>
+            <p>Our smart sensors monitor every slot across Belgaum in real-time. Know exactly where to park before you even arrive at your destination.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+            <div class="icon" style="color: #0ea5e9; font-size: 48px; margin-bottom: 16px;"><span class="material-symbols-outlined">directions_car</span></div>
+            <h3>Multi-Vehicle Support</h3>
+            <p>Tailored parking solutions for 2 Wheelers, 4 Wheelers, Heavy Vehicles, and specialized EV Charging stations with live status updates.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-symbols-outlined" style="font-size: 32px;">qr_code_2</span>
+            </div>
+            <h3>Seamless UPI Payments</h3>
+            <p>Skip the cash queues. Pay securely using any UPI app by scanning our dynamic QR codes. Fast, secure, and completely paperless.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-symbols-outlined" style="font-size: 32px;">notifications_active</span>
+            </div>
+            <h3>Instant Notifications</h3>
+            <p>Receive automated SMS and Email confirmations for every booking and payment. Stay updated with your reservation status on the go.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-symbols-outlined" style="font-size: 32px;">monitoring</span>
+            </div>
+            <h3>Smart Analytics</h3>
+            <p>Advanced tracking for parking site managers to optimize traffic flow and revenue, ensuring a smoother experience for all commuters.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-symbols-outlined" style="font-size: 32px;">verified_user</span>
+            </div>
+            <h3>Secure Reservations</h3>
+            <p>Your spot is guaranteed. Once booked, our system holds the slot exclusively for your vehicle, preventing unauthorized occupancy.</p>
+        </div>
+    </main>
+
+    <footer style="padding: 40px 24px; text-align: center; border-top: 1px solid var(--border-glass);">
+        <a href="index.html" class="brand-logo" style="justify-content: center; margin-bottom: 12px;">
+            <img src="assets/logo.png" alt="Logo" class="brand-icon" style="opacity: 0.8;">
+            <span class="brand-text" style="font-size: 1.2rem;">SpotParkz</span>
+        </a>
+        <p style="font-size: 0.85rem; color: #64748b;">&copy; 2026 Smart Parking System Belgaum. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('show');
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

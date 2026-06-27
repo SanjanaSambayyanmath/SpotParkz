@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SpotParkz</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <link rel="stylesheet" href="index.css">
+    
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            background: #020617;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            padding: 48px 40px;
+            z-index: 2;
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .login-card h2 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-card p {
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .input-wrapper .material-symbols-outlined {
+            position: absolute;
+            right: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.3s;
+        }
+
+        .input-wrapper .material-symbols-outlined:hover { color: var(--primary); }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.8rem;
+            margin-top: 8px;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .footer-links {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover { 
+            color: var(--primary-hover);
+            text-decoration: underline; 
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-bottom: 32px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-box img {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="login-card glass-card">
+        <div class="logo-box" style="justify-content: center; margin-bottom: 24px;">
+            <a href="index.html" class="brand-logo" style="justify-content: center;">
+                <img src="assets/logo.png" alt="Logo" class="brand-icon">
+                <span class="brand-text">SpotParkz</span>
+            </a>
+        </div>
+        
+        <h2>Welcome Back</h2>
+        <p>Access your parking dashboard and reservations.</p>
+
+        <form action="login.php" method="POST" onsubmit="return checkLogin()">
+            <input type="hidden" name="redirect_type" id="redirect_type">
+            <input type="hidden" name="location_id" id="location_id">
+            <div class="form-group">
+                <label>Email or Mobile Number</label>
+                <div class="input-wrapper">
+                    <input type="text" name="contact" id="contact" placeholder="name@example.com or 10-digit mobile" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <input type="text" name="password" id="password" placeholder="••••••••" required style="-webkit-text-security: disc; text-security: disc;">
+                    <span class="material-symbols-outlined" onclick="togglePassword()" id="eye-icon">visibility</span>
+                </div>
+                <div id="loginError" class="error-msg">
+                    <span class="material-symbols-outlined" style="font-size: 14px;">error</span>
+                    <span id="errorText"></span>
+                </div>
+            </div>
+
+            <button type="submit" name="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+                Sign In
+                <span class="material-symbols-outlined" style="font-size: 20px;">login</span>
+            </button>
+        </form>
+
+        <div class="footer-links">
+            Don't have an account? <a href="register.html" id="register-link">Create an account</a>
+        </div>
+    </div>
+
+    <script>
+        // Handle vehicle type and location parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const vehicleType = urlParams.get('type');
+        const locationId = urlParams.get('location_id');
+        
+        let regUrl = 'register.html';
+        const params = [];
+
+        if (vehicleType) {
+            document.getElementById('redirect_type').value = vehicleType;
+            params.push(`type=${vehicleType}`);
+        }
+        if (locationId) {
+            document.getElementById('location_id').value = locationId;
+            params.push(`location_id=${locationId}`);
+        }
+        
+        if (params.length > 0) {
+            document.getElementById('register-link').href = `register.html?${params.join('&')}`;
+        }
+        function togglePassword() {
+            const pass = document.getElementById("password");
+            const icon = document.getElementById("eye-icon");
+            const isMasked = pass.style.webkitTextSecurity !== "none" && pass.style.textSecurity !== "none";
+            if (isMasked) {
+                pass.style.webkitTextSecurity = "none";
+                pass.style.textSecurity = "none";
+                icon.innerText = "visibility_off";
+            } else {
+                pass.style.webkitTextSecurity = "disc";
+                pass.style.textSecurity = "disc";
+                icon.innerText = "visibility";
+            }
+        }
+
+        function checkLogin() {
+            const pass = document.getElementById("password").value;
+            const contact = document.getElementById("contact").value.trim();
+            const errorBox = document.getElementById("loginError");
+            const errorText = document.getElementById("errorText");
+
+            if (pass.length < 8) {
+                errorText.innerText = "Password must be at least 8 characters";
+                errorBox.style.display = "flex";
+                return false;
+            }
+
+            // Determine if the contact is an email or phone number
+            const hasAt = contact.includes('@');
+            if (hasAt) {
+                // Validate Email format and allowed domains
+                const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                if (!emailPattern.test(contact)) {
+                    errorText.innerText = "Please enter a valid email address.";
+                    errorBox.style.display = "flex";
+                    return false;
+                }
+                const lowered = contact.toLowerCase();
+                const allowed = lowered.endsWith('@gmail.com') || lowered.endsWith('@gamil.com') || lowered.endsWith('@rlsi.in');
+                if (!allowed) {
+                    errorText.innerText = "Email domain must be @gmail.com or @rlsi.in";
+                    errorBox.style.display = "flex";
+                    return false;
+                }
+            } else {
+                // Validate Phone number (must be exactly 10 digits)
+                const phonePattern = /^[0-9]{10}$/;
+                if (!phonePattern.test(contact)) {
+                    errorText.innerText = "Please enter a valid 10-digit mobile number.";
+                    errorBox.style.display = "flex";
+                    return false;
+                }
+            }
+
+            errorBox.style.display = "none";
+            return true;
+        }
+    </script>
+</body>
+</html>
